@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're AI Coach | Real-Time AI Gym Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060807;--card:#0f1411;--line:#223029;--g:#3dff7f;--w:#f3f7f4;--m:#94a39a}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--w);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+.wrap{width:min(1180px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:9;background:#060807dd;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:16px}
+nav ul{display:flex;gap:28px;list-style:none;color:var(--m)}nav ul a:hover{color:var(--g)}
+.logo{font-weight:900;font-stretch:125%}.logo b{color:var(--g)}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--line);font-weight:800;transition:.25s}
+.btn:hover{transform:translateY(-3px);border-color:var(--g)}
+.go{background:var(--g);border-color:var(--g);color:#031007;box-shadow:0 0 30px #3dff7f55}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:calc(100vh - 66px);gap:24px}
+h1{font-size:clamp(2.4rem,4.7vw,4.2rem);line-height:.95;font-weight:900;font-stretch:115%;letter-spacing:-.02em}
+h1 span{display:block;animation:up .8s both}h1 span:nth-child(2){animation-delay:.12s}h1 span:nth-child(3){animation-delay:.24s;color:var(--g)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.lead{color:var(--m);max-width:48ch;margin:24px 0 30px;font-size:1.1rem}.row{display:flex;gap:14px;flex-wrap:wrap}
+.stage{position:relative;height:min(75vh,640px);background:radial-gradient(circle at 50% 55%,#3dff7f22,transparent 62%)}
+#c,#fallback{width:100%;height:100%;display:block}
+.hud{position:absolute;padding:10px 16px;background:#0f1411cc;border:1px solid var(--line);backdrop-filter:blur(8px);animation:float 5s ease-in-out infinite alternate}
+.hud strong{display:block;font-size:1.8rem;color:var(--g);font-variant-numeric:tabular-nums}
+@keyframes float{to{transform:translateY(-12px)}}
+.note{position:absolute;bottom:0;right:0;color:var(--m);font-size:.8rem}
+section{padding:100px 0}h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;font-weight:850;margin-bottom:44px;max-width:18ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:30px;transition:transform .2s,border-color .2s}
+.card:hover{border-color:var(--g)}.card i,.card svg{color:var(--g);width:30px;height:30px}.card h3{margin:18px 0 8px}.card p,.steps p{color:var(--m)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;position:relative}
+.steps::before{content:"";position:absolute;left:0;top:23px;height:2px;width:100%;background:linear-gradient(90deg,var(--g),#3dff7f22);transform:scaleX(0);transform-origin:left;transition:transform 1.6s}
+.steps.in::before{transform:scaleX(1)}
+.steps b{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--g);box-shadow:0 0 20px #3dff7f66;margin-bottom:18px}
+.dash{display:grid;grid-template-columns:1.6fr 1fr;border:1px solid var(--line);background:var(--card)}
+.cam{position:relative;min-height:380px;display:grid;place-items:center;background:#030504}
+.badge{position:absolute;top:14px;left:14px;border:1px solid var(--g);color:var(--g);padding:3px 10px;font-size:.85rem}
+dl{padding:24px}dl div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}dt{color:var(--m)}dd{font-weight:800}
+.cta{text-align:center;border-block:1px solid var(--line);background:radial-gradient(ellipse at bottom,#3dff7f26,transparent 65%)}
+.cta h2{margin:0 auto 16px}.cta p{color:var(--m);margin-bottom:30px}
+footer{padding:56px 0;color:var(--m)}footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}footer strong{color:var(--w);display:block}
+@media(max-width:860px){.hero,.dash{grid-template-columns:1fr}.hero{padding-top:36px}.stage{height:480px}.grid,.steps{grid-template-columns:1fr}.steps::before,nav ul{display:none}footer .wrap{grid-template-columns:1fr}section{padding:70px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="wrap"><a class="logo" href="#">YOU'RE <b>AI</b> COACH</a><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#preview">Preview</a></li></ul><a class="btn go app" style="padding:8px 16px">Start workout</a></div></nav>
+<main>
+<div class="wrap hero">
+ <div><h1><span>TRAIN SMARTER.</span><span>MOVE BETTER.</span><span>GET STRONGER.</span></h1>
+ <p class="lead">Your AI-powered trainer tracks your exercise movements in real time and helps you improve your workout technique.</p>
+ <div class="row"><a class="btn go app">START YOUR WORKOUT</a><a class="btn" href="#features">EXPLORE FEATURES</a></div></div>
+ <div class="stage" role="img" aria-label="Animated 3D figure doing squats"><canvas id="c"></canvas>
+  <svg id="fallback" viewBox="0 0 200 300" hidden fill="none" stroke="#3dff7f" stroke-width="8" stroke-linecap="round"><circle cx="110" cy="55" r="18"/><path d="M105 80L75 160L135 190L110 265h30M102 100l60 15"/></svg>
+  <div class="hud" style="top:12%;left:0">Knee angle<strong id="angle">180°</strong></div>
+  <div class="hud" style="bottom:14%;right:0">Reps<strong id="reps">0</strong></div>
+  <span class="note">Demo animation</span></div>
+</div>
+<section id="features" class="wrap"><h2>A coach that watches every rep</h2><div class="grid">
+ <article class="card"><i data-lucide="scan-line"></i><h3>AI pose detection</h3><p>MediaPipe finds your body landmarks and follows your movement.</p></article>
+ <article class="card"><i data-lucide="repeat"></i><h3>Real-time rep counting</h3><p>Joint angles count reps for squats, push-ups, biceps curls, shoulder press and lunges.</p></article>
+ <article class="card"><i data-lucide="triangle"></i><h3>Exercise analysis</h3><p>See the angles and form checks for the exercise you’re doing.</p></article>
+ <article class="card"><i data-lucide="activity"></i><h3>Live workout feedback</h3><p>Status updates on screen while you move.</p></article>
+ <article class="card"><i data-lucide="volume-2"></i><h3>AI voice coach</h3><p>Spoken cues at key moments and when your form needs attention.</p></article>
+ <article class="card"><i data-lucide="history"></i><h3>Workout tracking</h3><p>Completed sets, reps and time are saved to your history.</p></article>
+</div></section>
+<section id="how" class="wrap"><h2>From camera to rep count</h2><ol class="steps">
+ <li><b>1</b><h3>Open your camera</h3><p>Allow camera access in your browser.</p></li>
+ <li><b>2</b><h3>Find landmarks</h3><p>MediaPipe detects the points of your body.</p></li>
+ <li><b>3</b><h3>Analyze movement</h3><p>The exercise detector checks joint angles.</p></li>
+ <li><b>4</b><h3>Get feedback</h3><p>The app counts reps and shows your status.</p></li></ol></section>
+<section id="preview" class="wrap"><h2>Your workout at a glance</h2><div class="dash">
+ <div class="cam"><span class="badge">Sample preview, not live data</span><svg width="220" height="300" viewBox="0 0 200 300" fill="none" stroke="#3dff7f" stroke-width="5" aria-label="Illustration of a tracked squat"><circle cx="110" cy="55" r="18"/><path d="M105 80L75 160L135 190L110 265h30M102 100l60 15"/><g fill="#f3f7f4" stroke="none"><circle cx="102" cy="100" r="7"/><circle cx="75" cy="160" r="7"/><circle cx="135" cy="190" r="7"/><circle cx="110" cy="265" r="7"/></g></svg></div>
+ <dl><div><dt>Exercise</dt><dd>Squats</dd></div><div><dt>Total reps</dt><dd>14</dd></div><div><dt>Current set</dt><dd>4 / 10</dd></div><div><dt>Sets completed</dt><dd>1 / 3</dd></div><div><dt>Knee angle</dt><dd>96°</dd></div><div><dt>Back angle</dt><dd>142°</dd></div><div><dt>Depth status</dt><dd style="color:var(--g)">GOOD DEPTH</dd></div></dl></div></section>
+<section class="cta"><div class="wrap"><h2>YOUR PERSONAL AI FITNESS TRAINER IS READY.</h2><p>Bring intelligence to every repetition. Start training smarter today.</p><a class="btn go app">START TRAINING NOW</a></div></section>
+</main>
+<footer><div class="wrap"><div><strong class="logo">YOU'RE <b>AI</b> COACH</strong>A real-time AI gym trainer that counts reps and checks your form.<br>© 2026 You're AI Coach</div>
+<div><strong>Features</strong>Pose detection<br>Rep counting<br>Voice coach<br>Workout history</div>
+<div><strong>Built with</strong>Python, Streamlit, OpenCV, MediaPipe, Groq, Three.js<br><a id="gh">GitHub</a></div></div></footer>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+document.querySelectorAll('.app').forEach(a=>a.href=window.APP_URL||'http://localhost:8501');
+document.getElementById('gh').href=window.GITHUB_URL||'#';
+if(window.lucide)lucide.createIcons();
+new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in'))).observe(document.querySelector('.steps'));
+document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg)`};c.onpointerleave=()=>c.style.transform=''});
+(function(){
+const canvas=document.getElementById('c');
+function fail(){canvas.hidden=true;document.getElementById('fallback').removeAttribute('hidden');document.querySelectorAll('.hud,.note').forEach(e=>e.hidden=true)}
+if(!window.THREE)return fail();
+let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){return fail()}
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,2,7.6);cam.lookAt(0,1.6,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x0a2015,.8));
+const key=new THREE.DirectionalLight(0x3dff7f,1);key.position.set(-3,4,2);scene.add(key);
+const body=new THREE.Group();scene.add(body);
+const skin=new THREE.MeshStandardMaterial({color:0x56665d,metalness:.6,roughness:.35}),glow=new THREE.MeshBasicMaterial({color:0x3dff7f});
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=V(0,1,0);
+const bones=[],joints={};
+function bone(a,b,r1,r2){const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,1,16),skin);body.add(m);bones.push([m,a,b])}
+function joint(n,r){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,16),glow);body.add(m);joints[n]=m}
+for(const s of ['L','R']){['ankle','knee','hip','shoulder','elbow','wrist'].forEach(n=>joint(n+s,.085));
+ bone('ankle'+s,'knee'+s,.08,.13);bone('knee'+s,'hip'+s,.12,.19);bone('hip'+s,'shoulder'+s,.15,.19);
+ bone('shoulder'+s,'elbow'+s,.12,.09);bone('elbow'+s,'wrist'+s,.09,.06)}
+bone('hipL','hipR',.17,.17);bone('shoulderL','shoulderR',.14,.14);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.24,24,24),skin);body.add(head);
+for(const r of [1.1,1.6]){const t=new THREE.Mesh(new THREE.TorusGeometry(r,.008,8,90),glow);t.rotation.x=Math.PI/2;scene.add(t)}
+let down=false,reps=0;
+function pose(p){
+ const a=p*.61,b=p*.96,t=p*.65;
+ for(const [s,x] of [['L',-.3],['R',.3]]){
+  const set=(n,v)=>joints[n+s].position.copy(v);
+  const an=V(x,.08,0),kn=an.clone().add(V(0,Math.cos(a),Math.sin(a))),hp=kn.clone().add(V(0,Math.cos(b),-Math.sin(b)));
+  const sh=hp.clone().add(V(x*.3,Math.cos(t)*1.05,Math.sin(t)*1.05)),arm=.15+p*1.35;
+  const el=sh.clone().add(V(x*.3,-Math.cos(arm)*.55,Math.sin(arm)*.55));
+  set('ankle',an);set('knee',kn);set('hip',hp);set('shoulder',sh);set('elbow',el);set('wrist',el.clone().add(V(0,-Math.cos(arm)*.5,Math.sin(arm)*.5)));
+ }
+ for(const [m,i,j] of bones){const A=joints[i].position,d=joints[j].position.clone().sub(A);m.scale.y=d.length();m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(UP,d.normalize())}
+ head.position.copy(joints.shoulderL.position).add(joints.shoulderR.position).multiplyScalar(.5).add(V(0,.42,.05));
+ const knee=Math.round(180-(a+b)*180/Math.PI);
+ document.getElementById('angle').textContent=knee+'°';
+ if(knee<100)down=true;if(knee>=160&&down){down=false;document.getElementById('reps').textContent=++reps}
+}
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+let visible=true,mx=0;
+addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5,{passive:true});
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(canvas);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(ms){body.rotation.y=-1+mx*.6;pose(still?.7:(1-Math.cos(ms/650))/2);R.render(scene,cam)}
+new ResizeObserver(()=>{size();draw(0)}).observe(canvas);
+if(!still)(function loop(ms){requestAnimationFrame(loop);if(visible)draw(ms||0)})();
+})();
+</script></body></html>
